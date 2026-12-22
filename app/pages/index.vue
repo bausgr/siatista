@@ -11,7 +11,7 @@ const strips = [311, 27, 228, 356]
         <h1 class="text-balance text-4xl font-light italic tracking-[0.15em] md:text-5xl lg:text-right">{{ t('hero') }}</h1>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:w-[40rem]">
-        <img v-for="(id, i) in strips" :key="id" :src="`/fotos/siatista_${id}.jpg`" :alt="t(`heroAlt${i + 1}`)" class="h-64 w-full object-cover md:h-[22rem]">
+        <img v-for="(id, i) in strips" :key="id" :src="`/fotos/siatista_${id}.jpg`" :alt="t(`heroAlt${i + 1}`)" class="h-64 w-full object-cover md:h-[21rem]">
       </div>
     </section>
     <section class="mx-auto max-w-6xl">

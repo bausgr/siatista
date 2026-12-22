@@ -18,7 +18,7 @@ useHead(() => ({
     </main>
     <footer class="mt-16 bg-dark px-4 py-8 text-center text-sm text-white">
       <p class="uppercase tracking-[0.3em]">{{ t('site') }}</p>
-      <p class="mt-3">© 2026 by Chris Vasdaris</p>
+      <p class="mt-3" lang="en">© 2026 by Chris Vasdaris</p>
     </footer>
   </div>
 </template>

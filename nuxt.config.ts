@@ -44,6 +44,8 @@ export default defineNuxtConfig({
   security: {
     csrf: true,
     rateLimiter: false,
+    // The API is only for this site's own pages.
+    corsHandler: false,
     headers: {
       crossOriginEmbedderPolicy: 'unsafe-none',
       contentSecurityPolicy: {

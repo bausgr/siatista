@@ -27,12 +27,12 @@ function step(delta: number) {
         <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
     </div>
-    <div class="relative mt-3">
+    <div class="relative mt-3" :class="{ 'sm:px-12': photos.length > 1 }">
       <img v-if="photo" :src="photo.src" :alt="photo.alt" :width="photo.width" :height="photo.height" class="mx-auto h-auto max-h-[70dvh] w-auto max-w-full">
-      <button type="button" class="absolute left-0 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-olive text-ink hover:bg-sage" :aria-label="t('prev')" :title="t('prev')" @click="step(-1)">
+      <button v-if="photos.length > 1" type="button" class="absolute left-0 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-olive text-ink hover:bg-sage" :aria-label="t('prev')" :title="t('prev')" @click="step(-1)">
         <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
       </button>
-      <button type="button" class="absolute right-0 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-olive text-ink hover:bg-sage" :aria-label="t('next')" :title="t('next')" @click="step(1)">
+      <button v-if="photos.length > 1" type="button" class="absolute right-0 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-olive text-ink hover:bg-sage" :aria-label="t('next')" :title="t('next')" @click="step(1)">
         <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>

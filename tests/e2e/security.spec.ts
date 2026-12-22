@@ -17,6 +17,13 @@ test('quick browsing is never throttled', async ({ page }) => {
   expect(throttled).toEqual([])
 })
 
+// Runs before the rate limit test, which uses up this client's requests.
+test('grants no cross-origin access to the API', async ({ request }) => {
+  const response = await request.get('/api/en/categories', { headers: { origin: 'http://localhost:3000' } })
+  expect(response.status()).toBe(200)
+  expect(response.headers()['access-control-allow-origin']).toBeUndefined()
+})
+
 test('limits direct API calls', async ({ request }) => {
   const statuses: number[] = []
   for (let i = 0; i < 160; i++) statuses.push((await request.get('/api/fr/categories')).status())

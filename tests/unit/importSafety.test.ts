@@ -11,6 +11,12 @@ describe('isLocalDatabase', () => {
     expect(isLocalDatabase('postgresql://u:p@db.example.com/siatista')).toBe(false)
     expect(isLocalDatabase('postgresql://u:p@localhost.example.com/siatista')).toBe(false)
   })
+
+  it('rejects a host smuggled in the query string', () => {
+    expect(isLocalDatabase('postgresql://u:p@localhost/siatista?host=db.example.com')).toBe(false)
+    expect(isLocalDatabase('postgresql://u:p@localhost/siatista?hostaddr=203.0.113.1')).toBe(false)
+    expect(isLocalDatabase('postgresql://u:p@localhost/siatista?schema=public')).toBe(true)
+  })
 })
 
 describe('photo folder', () => {

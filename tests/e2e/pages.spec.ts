@@ -50,3 +50,7 @@ test('an unknown address shows a localized 404', async ({ page }) => {
   expect(response?.status()).toBe(404)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page introuvable')
 })
+
+test('the reserved word categories is not a category page', async ({ page }) => {
+  expect((await page.goto('/en/categories'))?.status()).toBe(404)
+})

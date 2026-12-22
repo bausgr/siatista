@@ -118,3 +118,51 @@ test('viewer icon buttons sit top right, middle left and middle right', async ({
   await button('Close').click()
   await expect(viewer).toBeHidden()
 })
+
+test('a single photo has no previous or next button', async ({ page }) => {
+  await page.goto('/en/mansions/memos-residence', { waitUntil: 'networkidle' })
+  await page.locator('main ul button').first().click()
+  const viewer = page.getByRole('dialog')
+  await expect(viewer.getByRole('button', { name: 'Close', exact: true })).toBeVisible()
+  await expect(viewer.getByRole('button')).toHaveCount(1)
+})
+
+test('the opened photo is not smaller than its thumbnail on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.goto(MONUMENT, { waitUntil: 'networkidle' })
+  const thumbnail = (await page.locator('main ul img').first().boundingBox())!
+  await page.locator('main ul button').first().click()
+  const viewer = page.getByRole('dialog')
+  const image = (await viewer.locator('img').boundingBox())!
+  expect(image.width).toBeGreaterThanOrEqual(thumbnail.width - 24)
+  await viewer.getByRole('button', { name: 'Next', exact: true }).click()
+  await expect(viewer).toContainText('2 of 3')
+})
+
+test('no home photo is enlarged', async ({ page }) => {
+  for (const width of [800, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/en', { waitUntil: 'networkidle' })
+    const scales = await page.locator('main section img').evaluateAll(imgs => imgs.map((img) => {
+      const i = img as HTMLImageElement
+      return Math.max(i.clientWidth / i.naturalWidth, i.clientHeight / i.naturalHeight)
+    }))
+    expect(Math.max(...scales)).toBeLessThanOrEqual(1)
+  }
+})
+
+for (const path of ['/de/kirchen/kirchlein-im-verwaltungsbezirk-paliokastro', '/de/tradition/pelzverarbeitung', '/el/mouseia/palaiontologiko-votaniko-mouseio-siatistas']) {
+  test(`monument title fits at 320px on ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.goto(path, { waitUntil: 'networkidle' })
+    const title = page.getByRole('heading', { level: 1 })
+    await expect(title).toHaveCSS('hyphens', 'auto')
+    expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  })
+}
+
+test('the English copyright line is marked as English', async ({ page }) => {
+  await page.goto('/el')
+  await expect(page.locator('footer p', { hasText: 'Chris Vasdaris' })).toHaveAttribute('lang', 'en')
+})

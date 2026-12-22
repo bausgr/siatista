@@ -64,7 +64,7 @@ Python was not found on this PC (2026-12-22).
 - `screen3.php` has a typo in its JavaScript (`document.sAlideform` in `last()`), `next()` throws after swapping the image and caption because `document.lezantes` does not exist, and `previous()` decrements `current` twice. Also, `$lang` comes straight from `$_REQUEST` with no default, so a missing `lang` gives undefined-index notices.
 - The database credentials are hard-coded in `db_fns.php` as root with an empty password. Move them to a config file outside the web root before any deployment.
 - `mysql_*` functions are removed in PHP 7+. Migrating to PDO with prepared statements is the right fix, not a cosmetic change.
-- There is no `.gitignore`, no git repository, and no `.env` pattern; keep secrets out of the repo. `siatista.sql` holds the full database, so committing it to a public repo publishes all of it.
+- The PHP has no secret handling of its own, and `siatista.sql` holds the full database, so committing it to a public repo publishes all of it.
 
 ## Legacy data
 
@@ -74,5 +74,5 @@ Images: `html/images/fotos/` has 603 `siatista_<n>.jpg` files; the `images` tabl
 
 ## Notes for changes
 
-- Keep UI text in all four languages. A new string needs `name_gr/en/de/fr` or the equivalent column.
+- Keep UI text in all four languages. In the new site, a new interface string goes in all of `i18n/locales/{el,en,de,fr}.json`, and content has one column per language.
 - `screen3.php` and `screen4.php` both render the category sidebar and the category/monument layout; keep them in sync if you change shared markup.
