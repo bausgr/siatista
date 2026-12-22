@@ -4,7 +4,7 @@ Read-only heritage site of Siatista in Greek, English, German and French (Nuxt 4
 
 ## Setup
 
-1. Install Node 24 and PostgreSQL, and create an empty database.
+1. Install Node 22 and PostgreSQL, and create an empty database.
 2. Copy `.env.example` to `.env` and set `DATABASE_URL`.
 3. `npm install`
 4. `npx prisma migrate dev` creates the tables.
@@ -19,7 +19,7 @@ Read-only heritage site of Siatista in Greek, English, German and French (Nuxt 4
 
 Deploy through Git: a branch push makes a Preview, a merge to `main` releases to Production.
 
-1. Import the repository and set Node.js to 24.x.
+1. Import the repository and set Node.js to 22.x.
 2. Create two Prisma Postgres databases, one connected to Production only and one to Preview only, with no variable prefix. They add `DATABASE_URL` (direct, used for migrations) and `DATABASE_URL_POOLED` (used by the site).
 3. Set `BASE_URL` (the site address, starting with `https://`, no trailing slash) for each environment, then redeploy.
 4. A production build creates the tables itself. Preview builds never do. In a new PowerShell window, set `DATABASE_URL` **and** `DIRECT_URL` to the preview database (otherwise `.env` can point the command at your local one), run `npx prisma migrate status` and check that the host is not `localhost`, then run `npx prisma migrate deploy` and close the window.
