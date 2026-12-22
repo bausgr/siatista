@@ -24,9 +24,9 @@ describe('buildData', () => {
   })
 })
 
-describe.skipIf(!existsSync('siatista.sql'))('the real dump', () => {
+describe.skipIf(!existsSync('data/siatista.sql'))('the real dump', () => {
   it('matches the known counts', () => {
-    const data = buildData(readFileSync('siatista.sql', 'utf8'), listPhotos('html/images/fotos'))
+    const data = buildData(readFileSync('data/siatista.sql', 'utf8'), listPhotos('data/fotos'))
     expect([data.categories.length, data.monuments.length, data.images.length, data.unlinked.length]).toEqual([6, 50, 492, 111])
     expect(data.images.find(i => i.id === 27)?.fileName).toBe('siatista_27.jpg')
     expect(data.monuments.find(m => m.id === 1)?.slugEn).toBe('patronas-tatis-residence')

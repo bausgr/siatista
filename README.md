@@ -8,7 +8,7 @@ Read-only heritage site of Siatista in Greek, English, German and French (Nuxt 4
 2. Copy `.env.example` to `.env` and set `DATABASE_URL`.
 3. `npm install`
 4. `npx prisma migrate dev` creates the tables.
-5. `npm run import` loads the content. It needs `siatista.sql` and `html/images/fotos/`, which are not in the repository.
+5. `npm run import` loads the content. It needs `data/siatista.sql` and `data/fotos/`, which are not in the repository.
 6. `npm run dev`
 
 ## Checks

@@ -1,5 +1,7 @@
 # Siatista redesign and stack migration
 
+> Note (2026-12-22): the old site, prototypes and design files named below were moved out of this project. The import now reads `data/`.
+
 Status: **built locally 2026-12-22, not released.** Where this file differs from `docs/superpowers/plans/2026-12-22-siatista-redesign.md` (no Pinia; `html/` stays untracked instead of moving to `legacy/`; `/el` prefix), the newer plan wins.
 
 ## Context
