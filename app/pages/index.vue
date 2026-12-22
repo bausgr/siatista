@@ -14,14 +14,10 @@ const strips = [311, 27, 228, 356]
         <img v-for="(id, i) in strips" :key="id" :src="`/fotos/siatista_${id}.jpg`" :alt="t(`heroAlt${i + 1}`)" class="h-64 w-full object-cover md:h-[22rem]">
       </div>
     </section>
-    <section class="mx-auto grid max-w-6xl md:grid-cols-[2fr_1fr]">
-      <div class="bg-mist p-8 md:p-12">
+    <section class="mx-auto max-w-6xl">
+      <div class="bg-mist p-8 text-center md:p-12">
         <h2 class="text-sm font-bold uppercase tracking-[0.3em] text-dark">{{ t('townHeading') }}</h2>
-        <p class="mt-4 max-w-prose text-lg leading-relaxed">{{ t('intro') }}</p>
-      </div>
-      <div class="grid min-h-32 grid-cols-2" aria-hidden="true">
-        <div class="bg-sage" />
-        <div class="bg-olive" />
+        <p class="mx-auto mt-4 max-w-prose text-lg leading-relaxed">{{ t('intro') }}</p>
       </div>
     </section>
   </div>
