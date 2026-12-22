@@ -51,7 +51,7 @@ test('viewer button labels fit at 320px', async ({ page }) => {
 
 test('labels tell people what they will get', async ({ page }) => {
   await page.goto(MONUMENT, { waitUntil: 'networkidle' })
-  await expect(page.getByRole('link', { name: 'GR Ελληνικά' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Ελληνικά', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Open photo 2 of 3: Patronas-Tatis residence' })).toBeVisible()
   await expect(page.locator('#category-nav a[aria-current="true"]')).toHaveText('Mansions')
   await expect(page.locator('.nuxt-route-announcer, [aria-live="polite"]').first()).toBeAttached()
@@ -165,4 +165,21 @@ for (const path of ['/de/kirchen/kirchlein-im-verwaltungsbezirk-paliokastro', '/
 test('the English copyright line is marked as English', async ({ page }) => {
   await page.goto('/el')
   await expect(page.locator('footer p', { hasText: 'Chris Vasdaris' })).toHaveAttribute('lang', 'en')
+})
+
+test('the language switch shows a flag for each language', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/de')
+  for (const name of ['Ελληνικά', 'English', 'Deutsch', 'Français']) {
+    const link = page.getByRole('link', { name, exact: true })
+    await expect(link.locator('svg[aria-hidden="true"]')).toBeVisible()
+    await expect(link).toHaveText('')
+    const box = (await link.boundingBox())!
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44)
+  }
+  await expect(page.getByRole('link', { name: 'Deutsch', exact: true })).toHaveAttribute('aria-current', 'true')
+  const current = page.getByRole('link', { name: 'Deutsch', exact: true })
+  await expect(current).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(current).toHaveCSS('border-top-color', 'rgb(95, 91, 57)')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
 })
