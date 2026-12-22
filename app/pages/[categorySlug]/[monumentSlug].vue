@@ -23,7 +23,7 @@ const open = ref<number | null>(null)
       /
       <NuxtLink :to="localePath({ name: 'categorySlug', params: { categorySlug: monument.category.slug } })" class="inline-block py-2 underline">{{ monument.category.name }}</NuxtLink>
     </nav>
-    <h1 class="mt-2 border-l-8 border-olive pl-4 text-3xl font-semibold tracking-wide md:text-4xl">{{ monument.name }}</h1>
+    <h1 class="mt-2 border-l-8 border-olive pl-4 text-3xl hyphens-auto break-words font-semibold tracking-wide md:text-4xl">{{ monument.name }}</h1>
     <PhotoGrid class="mt-8" :photos="monument.photos" @open="open = $event" />
     <PhotoViewer v-model:index="open" :photos="monument.photos" />
   </div>
