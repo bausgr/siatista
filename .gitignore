@@ -12,11 +12,6 @@ playwright-report/
 .superpowers/
 *.log
 
-# Kept on the owner's PC only: database dump, legacy site, design sources and prototypes
-siatista.sql
-/html/
-/Templates and Stuff/
-/siatista-modern/
-/legacy-mockup/
-/docs/legacy-mockup.html
+# Import sources (database dump and original photos), kept on the owner's PC only
+/data/
 .playwright-mcp/

@@ -6,7 +6,7 @@ import { buildData } from './build'
 import { listPhotos } from './jpegSize'
 import { copyPhotos, isLocalDatabase, removeStalePhotos } from './target'
 
-const SOURCE = 'html/images/fotos'
+const SOURCE = 'data/fotos'
 const TARGET = 'public/fotos'
 
 const connectionString = process.env.DIRECT_URL || process.env.DATABASE_URL
@@ -15,7 +15,7 @@ if (!isLocalDatabase(connectionString) && !process.argv.includes('--allow-remote
   throw new Error('This replaces all content. Pass --allow-remote to run it against a non-local database.')
 }
 
-const data = buildData(readFileSync('siatista.sql', 'utf8'), listPhotos(SOURCE))
+const data = buildData(readFileSync('data/siatista.sql', 'utf8'), listPhotos(SOURCE))
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString }) })
 const linked = data.images.map(image => image.fileName)
 
