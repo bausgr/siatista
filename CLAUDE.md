@@ -19,6 +19,7 @@ A read-only Nuxt 4 site about the heritage of Siatista, on PostgreSQL. It replac
 - Content has one column per language (`nameEl`, `slugDe`, …). Image rows store `fileName` and size; photos are never shown larger than that size (max 532 px).
 - `nuxt.config.ts` holds two non-obvious settings: a Rollup transform for the Prisma client (Nitro's fake `import.meta.url` crashes on Windows), and `whiteList: ['']` on the API rate limit, because server rendering calls the API with no address and would otherwise be throttled.
 - `BASE_URL` (https, the site address) is required for Vercel builds. See `README.md` for setup.
+- Live on Vercel (project `siatista`, deployed through Git): the main address is <https://siatista.vercel.app>, which is the Production `BASE_URL`. Production is public; previews need a Vercel sign-in. Production and Preview have separate Prisma Postgres databases.
 - **Accepted risk:** the rate limit is in memory, so each server instance counts separately.
 - Design and decisions: `docs/superpowers/specs/`, `docs/superpowers/plans/`.
 
