@@ -5,7 +5,7 @@ const localePath = useLocalePath()
 
 <template>
   <header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-    <NuxtLink :to="localePath('index')" class="text-2xl font-semibold uppercase tracking-[0.3em] text-dark">{{ t('site') }}</NuxtLink>
+    <NuxtLink :to="localePath('index')" class="text-3xl font-light italic uppercase tracking-[0.15em] text-dark md:text-4xl">{{ t('site') }}</NuxtLink>
     <LanguageSwitch />
   </header>
 </template>
