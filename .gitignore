@@ -1,0 +1,22 @@
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+.vercel/
+.env*
+!.env.example
+prisma/generated/
+test-results/
+playwright-report/
+.superpowers/
+*.log
+
+# Kept on the owner's PC only: database dump, legacy site, design sources and prototypes
+siatista.sql
+/html/
+/Templates and Stuff/
+/siatista-modern/
+/legacy-mockup/
+/docs/legacy-mockup.html
+.playwright-mcp/

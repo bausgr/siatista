@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id Int @id @default(autoincrement())
+  nameEl String
+  nameEn String
+  nameDe String
+  nameFr String
+  slugEl String @unique
+  slugEn String @unique
+  slugDe String @unique
+  slugFr String @unique
+  monuments Monument[]
+}
+
+model Monument {
+  id         Int      @id @default(autoincrement())
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id])
+  nameEl String
+  nameEn String
+  nameDe String
+  nameFr String
+  slugEl String @unique
+  slugEn String @unique
+  slugDe String @unique
+  slugFr String @unique
+  images Image[]
+
+  @@index([categoryId])
+}
+
+model Image {
+  id         Int      @id @default(autoincrement())
+  monumentId Int
+  monument   Monument @relation(fields: [monumentId], references: [id])
+  fileName   String   @unique
+  width      Int
+  height     Int
+  captionEl String?
+  captionEn String?
+  captionDe String?
+  captionFr String?
+  altEl String
+  altEn String
+  altDe String
+  altFr String
+
+  @@index([monumentId])
+}
