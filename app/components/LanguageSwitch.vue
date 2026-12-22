@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const { t, locale, locales } = useI18n()
-const short = { el: 'GR', en: 'EN', de: 'DE', fr: 'FR' }
 </script>
 
 <template>
@@ -9,11 +8,13 @@ const short = { el: 'GR', en: 'EN', de: 'DE', fr: 'FR' }
       <SwitchLocalePathLink
         :locale="item.code"
         :lang="item.code"
-        :aria-label="`${short[item.code]} ${item.name}`"
+        :aria-label="item.name"
         :title="item.name"
         :aria-current="item.code === locale ? 'true' : undefined"
-        class="grid size-11 place-items-center text-sm font-semibold hover:bg-sage aria-[current=true]:bg-dark aria-[current=true]:text-white"
-      >{{ short[item.code] }}</SwitchLocalePathLink>
+        class="grid size-11 place-items-center border-2 border-transparent hover:bg-sage aria-[current=true]:border-dark"
+      >
+        <FlagIcon :code="item.code" class="h-5 w-7 ring-1 ring-black/25" />
+      </SwitchLocalePathLink>
     </li>
   </ul>
 </template>
